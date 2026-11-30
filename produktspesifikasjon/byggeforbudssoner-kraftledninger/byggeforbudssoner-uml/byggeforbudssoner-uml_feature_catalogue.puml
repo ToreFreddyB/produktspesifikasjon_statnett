@@ -1,0 +1,77 @@
+@startuml
+' For wide diagrams, render with: plantuml -DPLANTUML_LIMIT_SIZE=16384 ...
+' The 'scale max' directive below caps the rendered output to prevent the
+' default PlantUML 4096px size limit from cropping the diagram.
+scale max 4000*4000
+
+title Byggeforbudssoner kraftledninger - Byggeforbudssoner_UML - Objekttyper
+
+skinparam backgroundColor #F5F5F5
+skinparam shadowing false
+skinparam RoundCorner 6
+skinparam ArrowColor #6C8198
+skinparam wrapWidth 200
+skinparam class {
+  BackgroundColor #FBF2E8
+  BorderColor #9C8578
+  FontColor #2D201A
+  HeaderBackgroundColor #EFE1D6
+  HeaderFontColor #2D201A
+  AttributeIconSize 0
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #6C8198
+  FontColor #2D201A
+}
+skinparam stereotypeCBackgroundColor #EAD9CE
+skinparam stereotypeCBorderColor #9C8578
+skinparam stereotypeCFontColor #2D201A
+
+package "Objekttyper" {
+
+  abstract class GenerelleEgenskaperGrense <<featureType>> {
+    + datauttaksdato [1] : Date
+    + førsteDatafangstdato [1] : Date
+    + identifikasjon [1] : Identifikasjon
+    + kvalitet [1] : Posisjonskvalitet
+    + oppdateringsdato [1] : Date
+  }
+
+  abstract class GenerelleEgenskaper <<featureType>> {
+    + datafangstdato [1] : Date
+    + datauttaksdato [1] : Date
+    + identifikasjon [1] : Identifikasjon
+    + kommunenummer [1] : Kommunenummer
+    + kvalitet [1] : Posisjonskvalitet
+    + oppdateringsdato [1] : Date
+    + opphav [1] : CharacterString
+  }
+
+  class "KpBåndleggingSone" as KpB_ndleggingSone <<featureType>> {
+    + båndlegging [1] : KpBåndleggingSoneType
+    + hensynsonenavn [1] : CharacterString
+    + område [1] : Flate
+  }
+
+  class "KpBåndleggingGrense" as KpB_ndleggingGrense <<featureType>> {
+    + grense [1] : Kurve
+  }
+
+  class Identifikasjon <<dataType>> {
+    + lokalId [1] : CharacterString
+    + navnerom [1] : CharacterString
+    + versjonId [1] : CharacterString
+  }
+
+  class Posisjonskvalitet <<dataType>> {
+    + målemetode [1] : Målemetode
+    + nøyaktighet [0..1] : Integer
+  }
+}
+
+  GenerelleEgenskaper <|-- KpB_ndleggingSone
+  KpB_ndleggingSone --> KpB_ndleggingGrense : avgrensning [0..*]
+  GenerelleEgenskaperGrense <|-- KpB_ndleggingGrense
+
+@enduml
