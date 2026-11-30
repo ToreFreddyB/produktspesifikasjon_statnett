@@ -1,0 +1,12 @@
+metadataId: 7893680e-183b-4f22-9d43-876d51764675
+output_directory: produktspesifikasjon
+product_slug: byggeforbudssoner_kraftledninger
+updated: '2026-11-30'
+outputs: geopackage
+scopes:
+- name: Byggeforbudssoner_UML
+  url: https://sosi.geonorge.no/svn/SOSI/SOSI%20Del%203/Byggeforbudssoner.xml
+  generator: xmi
+  description: Datamodell (SOSI UML (XMI))
+  package: EAPK_732746CB_88AD_4e13_ACD3_67C9A82F7FD0
+  package_name: Byggeforbudssoner
